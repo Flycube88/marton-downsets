@@ -1,0 +1,7 @@
+✔ [2113/2118] Built Marton.Split (4.8s)
+✔ [2114/2118] Built Marton.RandomProjection (3.9s)
+✔ [2115/2118] Built Marton.Perspective (4.4s)
+✔ [2116/2118] Built Marton.Comparison (5.8s)
+✔ [2117/2118] Built Marton (2.9s)
+Build completed successfully (2118 jobs).
+lake build  18.31s user 9.32s system 134% cpu 20.587 total

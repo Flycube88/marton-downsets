@@ -1,0 +1,38 @@
+Marton.downset_sharp_upper (n : ℕ) (A : Finset (F2 n)) (hA : A.Nonempty) (hdown : IsDownset A) :
+  ∃ H, Nat.card ↥H ≤ A.card ∧ projCount A H * A.card ^ 2 ≤ 2 * Finset.card (sumset A) ^ 2
+Marton.downset_fixed_dimension : FixedDimension
+Marton.downset_sharp_real (n : ℕ) (A : Finset (F2 n)) (hA : A.Nonempty) (hdown : IsDownset A) :
+  ↑(coverNumber A) ≤ 2 * doubling A ^ 2
+Marton.sharpness : Sharpness
+Marton.sharp_limsup :
+  Filter.limsup (fun x => lg ↑(coverNumber x.A) / lg (doubling x.A)) (largeDoubling fun x => IsDownset) = 2 ∧
+    Filter.limsup (fun x => lg ↑(coverNumber x.A) / lg (doubling x.A)) (largeDoubling fun x => IsShiftMinimalDownset) =
+      2
+Marton.single_ball_limsup (dims radii : ℕ → ℕ)
+  (hk : Filter.Tendsto (fun j => doubling (ball (dims j) (radii j))) Filter.atTop Filter.atTop) :
+  Filter.limsup (fun j => lg ↑(coverNumber (ball (dims j) (radii j))) / lg (doubling (ball (dims j) (radii j))))
+      Filter.atTop <
+    193 / 100
+'Marton.Cert.covered_small' does not depend on any axioms
+'Marton.Cert.covered_boost' does not depend on any axioms
+'Marton.hull_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.ball_surjectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.two_ball_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.two_ball_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.example33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.single_ball_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.binary_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.random_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.downset_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.smd_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.scalar_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.boost_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.reverse_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.fixed_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.downset_fixed_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.downset_sharp_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.downset_sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.downset_sharp_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.sharp_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]

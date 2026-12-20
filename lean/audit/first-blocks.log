@@ -1,0 +1,4 @@
+✔ [2/3] Built Marton.Checker (905ms)
+✔ [3/3] Built Marton.Boxes000 (24s)
+Build completed successfully (3 jobs).
+lake build Marton.Boxes000  22.53s user 3.11s system 85% cpu 29.857 total

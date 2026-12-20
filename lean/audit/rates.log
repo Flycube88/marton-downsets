@@ -1,0 +1,46 @@
+Marton.volume_bounds {n : ℕ} (hn : 1 ≤ n) (r : ℕ) :
+  2 ^ (↑n * Marton.cappedEntropy (↑r / ↑n)) / (↑n + 1) ≤ ↑(Marton.volume n r) ∧
+    ↑(Marton.volume n r) ≤ 2 ^ (↑n * Marton.cappedEntropy (↑r / ↑n))
+Marton.LargeScale.growth {m : ℕ} (h : Marton.LargeScale m) (d : ℕ) :
+  Marton.window m * Marton.volume (Marton.headSize m) (Marton.largeRadius m + d) ≤
+    Marton.window m * Marton.volume (Marton.headSize m) (Marton.largeRadius m) +
+      2 * d * Marton.volume (Marton.headSize m) (Marton.largeRadius m + d)
+Marton.LargeScale.size {m : ℕ} (h : Marton.LargeScale m) :
+  m * Marton.baseVolume m ≤ m * Finset.card (Marton.exampleFamily m) + 3 * Marton.baseVolume m ∧
+    Finset.card (Marton.exampleFamily m) < Marton.baseVolume m
+Marton.LargeScale.sum_size {m : ℕ} (h : Marton.LargeScale m) :
+  have L := Nat.clog 2 m;
+  have T := Finset.card (Marton.sumset (Marton.exampleFamily m));
+  have B := 2 ^ Marton.headSize m;
+  L * (2 * B) ≤ L * T + 5 * B ∧ L * T ≤ L * (2 * B) + 5 * B
+Marton.LargeScale.dyadic {m : ℕ} (h : Marton.LargeScale m) :
+  2 ^ (Marton.headSize m - m - 1) < Finset.card (Marton.exampleFamily m) ∧
+    Finset.card (Marton.exampleFamily m) < 2 ^ (Marton.headSize m - m)
+Marton.example_saturation (c : ℝ) :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    ∀ (H : AddSubgroup (Marton.F2 (Marton.headSize m + m))),
+      ↑(Marton.projCount (Marton.exampleFamily m) H) ≤ Marton.doubling (Marton.exampleFamily m) ^ c →
+        Marton.FullImage (Marton.exampleFamily m) H
+def Marton.TwoBallRates : Prop :=
+have A := Marton.exampleFamily;
+(∀ᶠ (m : ℕ) in Filter.atTop,
+    Marton.IsShiftMinimalDownset (A m) ∧ Finset.Nonempty (A m) ∧ Marton.coverNumber (A m) = 2 ^ (2 * m + 1)) ∧
+  Filter.Tendsto (fun m => Marton.doubling (A m) / 2 ^ m) Filter.atTop (nhds 2) ∧
+    Filter.Tendsto (fun m => Marton.tensorRate (A m) - 2 * ↑m) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun m => ↑(Marton.coverNumber (A m)) / Marton.doubling (A m) ^ 2) Filter.atTop (nhds (1 / 2)) ∧
+        Filter.Tendsto (fun m => 2 ^ Marton.tensorRate (A m) / Marton.doubling (A m) ^ 2) Filter.atTop (nhds (1 / 4)) ∧
+          (∀ (c : ℝ),
+              0 < c →
+                ∀ᶠ (m : ℕ) in Filter.atTop,
+                  ∀ (H : AddSubgroup (Marton.F2 (Marton.headSize m + m))),
+                    ↑(Marton.projCount (A m) H) ≤ Marton.doubling (A m) ^ c →
+                      ∀ (x : Marton.F2 (Marton.headSize m + m)), ∃ a ∈ A m, x - a ∈ H) ∧
+            Filter.Tendsto (fun m => 2 ^ (Marton.headSize m + m) / ↑(Finset.card (A m)) / Marton.doubling (A m) ^ 2)
+              Filter.atTop (nhds (1 / 4))
+Marton.two_ball_rates : Marton.TwoBallRates
+'Marton.volume_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.LargeScale.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.doubling_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.rate_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.example_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.two_ball_rates' depends on axioms: [propext, Classical.choice, Quot.sound]

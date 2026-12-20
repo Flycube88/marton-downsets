@@ -1,0 +1,8 @@
+160 imported modules
+Source match for clean rebuild
+No proof bypass markers in Lean source
+Exact, duplicate-free inventory of 1498 theorem and lemma dependencies
+Combined review agrees with individual audits
+All dependencies are contained in the three standard axioms.
+708 of them are axiom-free.
+All builds passed

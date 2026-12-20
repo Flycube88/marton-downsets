@@ -1,0 +1,47 @@
+Marton.profile_sandwich {n k : ℕ} {A : Family n} (ha : Finset.Nonempty A) (hk : k ≤ n) :
+  lg ↑(Finset.card A) - bProfile A k ≤ qProfile A k ∧
+    qProfile A k ≤ lg (doubling A) + lg ↑(Finset.card A) - bProfile A k
+Marton.section_convolution {N n m : ℕ} {A : Family n} {B : Family m} {C : Family N} {e : F2 N ≃+ F2 n × F2 m}
+  (hc : IsProduct e C A B) (ha : Finset.Nonempty A) (hb : Finset.Nonempty B) :
+  MaxConvolution N n m (bProfile C) (bProfile A) (bProfile B)
+Marton.projection_minimum {N n m : ℕ} {A : Family n} {B : Family m} {C : Family N} {e : F2 N ≃+ F2 n × F2 m}
+  (hc : IsProduct e C A B) (ha : Finset.Nonempty A) (hb : Finset.Nonempty B) (k : ℕ) (hk : k ≤ N) :
+  IsLeast {v | ∃ i j, i ≤ n ∧ j ≤ m ∧ i + j = k ∧ v = qProfile A i + qProfile B j} (qProfile C k)
+Marton.tensor_peak_bounds {n : ℕ} {A : Family n} (ha : Finset.Nonempty A) (j : ℕ) :
+  ↑j * denseCost A ≤ peakCost (tensor A j) ∧ peakCost (tensor A j) ≤ ↑j * denseCost A + ↑n
+Marton.tensor_cover_bounds {n : ℕ} {A : Family n} (ha : Finset.Nonempty A) (j : ℕ) :
+  ↑j * tensorRate A ≤ lg ↑(coverNumber (tensor A j)) ∧ lg ↑(coverNumber (tensor A j)) ≤ ↑j * tensorRate A + ↑n
+def Marton.HullLimits : Prop :=
+∀ {n : ℕ} (A : Family n),
+  Finset.Nonempty A →
+    have t := lg ↑(Finset.card A);
+    have L := lg (doubling A);
+    have k := Nat.log 2 (Finset.card A);
+    have g := concMajorant n (bProfile A);
+    have e := fun i => t + L - bProfile A i - qProfile A i;
+    Filter.Tendsto (fun j => peakCost (tensor A j) / ↑j) Filter.atTop (nhds (denseCost A)) ∧
+      denseCost A = t - g t ∧
+        Filter.Tendsto (fun j => lg ↑(coverNumber (tensor A j)) / ↑j) Filter.atTop (nhds (tensorRate A)) ∧
+          denseCost A ≤ tensorRate A ∧
+            tensorRate A ≤ L + denseCost A ∧
+              (∀ i ≤ n, 0 ≤ e i ∧ e i ≤ L) ∧ lg ↑(coverNumber A) = L + denseCost A + g t - bProfile A k - e k
+Marton.hull_limits : HullLimits
+def Marton.BallSurjectivity : Prop :=
+∀ {n r : ℕ} (A : Family n),
+  1 ≤ r →
+    r ≤ n →
+      ball n r ⊆ A →
+        have D := ↑n - lg ↑(Finset.card A);
+        (∀ k ≤ n, n - k ≤ r → qProfile A k = ↑n - ↑k) ∧
+          (1 - D / ↑r) * D ≤ tensorRate A ∧
+            tensorRate A ≤ D ∧
+              (⌈D⌉₊ ≤ r → coverNumber A = 2 ^ ⌈D⌉₊) ∧
+                ∀ (H : AddSubgroup (F2 n)), lg ↑(projCount A H) + D ≤ ↑r → ∀ (x : F2 n), ∃ a ∈ A, x - a ∈ H
+Marton.ball_surjectivity : BallSurjectivity
+'Marton.cover_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.section_convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.projection_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.tensor_peak_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.tensor_cover_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.hull_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.ball_surjectivity' depends on axioms: [propext, Classical.choice, Quot.sound]

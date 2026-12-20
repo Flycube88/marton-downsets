@@ -1,0 +1,77 @@
+def Marton.OptimalExponents : Marton.ClassOfFamilies → Prop :=
+fun C =>
+  sInf
+        {c |
+          ∀ (n : ℕ) (A : Marton.Family n),
+            Finset.Nonempty A → C n A → ↑(Marton.coverNumber A) ≤ 2 * Marton.doubling A ^ c} =
+      2 ∧
+    (∀ (ε : ℝ),
+        0 < ε →
+          ∃ M,
+            1 < M ∧
+              ∀ (n : ℕ) (A : Marton.Family n),
+                Finset.Nonempty A →
+                  C n A →
+                    M ≤ Marton.doubling A → Marton.lg ↑(Marton.coverNumber A) / Marton.lg (Marton.doubling A) ≤ 2 + ε) ∧
+      (∀ (ε : ℝ),
+          0 < ε →
+            ∀ (M : ℝ),
+              ∃ n A,
+                Finset.Nonempty A ∧
+                  C n A ∧
+                    1 < Marton.doubling A ∧
+                      M ≤ Marton.doubling A ∧
+                        2 - ε ≤ Marton.lg ↑(Marton.coverNumber A) / Marton.lg (Marton.doubling A)) ∧
+        sSup
+            {v |
+              ∃ n A,
+                Finset.Nonempty A ∧
+                  C n A ∧ 1 < Marton.doubling A ∧ v = Marton.tensorRate A / Marton.lg (Marton.doubling A)} =
+          2
+Marton.sharpness : Marton.Sharpness
+Marton.sharp_limsup :
+  Filter.limsup (fun x => Marton.lg ↑(Marton.coverNumber x.A) / Marton.lg (Marton.doubling x.A))
+        (Marton.largeDoubling fun x => Marton.IsDownset) =
+      2 ∧
+    Filter.limsup (fun x => Marton.lg ↑(Marton.coverNumber x.A) / Marton.lg (Marton.doubling x.A))
+        (Marton.largeDoubling fun x => Marton.IsShiftMinimalDownset) =
+      2
+Marton.BetweenClasses.rate_sup {C : Marton.ClassOfFamilies} (h : Marton.BetweenClasses C) :
+  sSup
+      {v |
+        ∃ n A,
+          Finset.Nonempty A ∧ C n A ∧ 1 < Marton.doubling A ∧ v = Marton.tensorRate A / Marton.lg (Marton.doubling A)} =
+    2
+Marton.BetweenClasses.exponent_min {C : Marton.ClassOfFamilies} (h : Marton.BetweenClasses C) :
+  IsLeast
+    {c |
+      ∀ (n : ℕ) (A : Marton.Family n), Finset.Nonempty A → C n A → ↑(Marton.coverNumber A) ≤ 2 * Marton.doubling A ^ c}
+    2
+Marton.dense_ratio_limit :
+  Filter.Tendsto
+    (fun m => Marton.denseCost (Marton.exampleFamily m) / Marton.lg (Marton.doubling (Marton.exampleFamily m)))
+    Filter.atTop (nhds 1)
+Marton.peak_ratio_limit :
+  Filter.Tendsto
+    (fun m => Marton.peakCost (Marton.exampleFamily m) / Marton.lg (Marton.doubling (Marton.exampleFamily m)))
+    Filter.atTop (nhds 1)
+Marton.difference_ratio_limit :
+  Filter.Tendsto
+    (fun m =>
+      (Marton.tensorRate (Marton.exampleFamily m) - Marton.denseCost (Marton.exampleFamily m)) /
+        Marton.lg (Marton.doubling (Marton.exampleFamily m)))
+    Filter.atTop (nhds 1)
+Marton.loss_coefficient_optimal (c : ℝ)
+  (h :
+    ∀ (n : ℕ) (A : Marton.Family n),
+      Finset.Nonempty A →
+        Marton.IsShiftMinimalDownset A → Marton.tensorRate A ≤ Marton.denseCost A + c * Marton.lg (Marton.doubling A)) :
+  1 ≤ c
+'Marton.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.sharp_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.BetweenClasses.rate_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.BetweenClasses.exponent_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.dense_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.peak_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.difference_ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.loss_coefficient_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

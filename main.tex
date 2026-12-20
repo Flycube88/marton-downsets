@@ -1,0 +1,1001 @@
+% !TeX program = pdflatex
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=30mm,heightrounded]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\N}{\mathcal N}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title[The covering exponent for binary downsets]{The sharp coset covering exponent\\for binary downsets}
+\author{Yixuan Liu}
+\address{Nanjing University of Information Science and Technology, Nanjing, China}
+\email{2361002766@qq.com}
+\subjclass[2020]{Primary 11B30. Secondary 05D05, 94A17}
+\keywords{Marton's conjecture, downsets, sumsets, entropy, coordinate projections}
+\date{December 20, 2026}
+\hypersetup{pdftitle={The sharp coset covering exponent for binary downsets},
+  pdfauthor={Yixuan Liu},pdflang={en},
+  pdfkeywords={Marton's conjecture, downsets, sumsets, entropy, coordinate projections}}
+\begin{document}
+\begin{abstract}
+Let $A\subseteq\mathbb F_2^n$ be a nonempty downset and put
+$K=|A+A|/|A|$. We prove that at most $2K^2$ cosets of a single
+coordinate subspace of dimension $\lfloor\log_2 |A|\rfloor$ cover $A$.
+The exponent is sharp even for shift-minimal downsets. We refine
+Iqbal's two-ball construction to obtain examples with minimum
+covering number $(1/2+o(1))K^2$, where the minimum ranges over
+all subspaces of size at most $|A|$. Their tensor-power covering rate
+is $2\log_2 K-2+o(1)$ bits per copy. The upper bound follows from
+a projection inequality for arbitrary binary distributions. Random
+coordinate selection gives the asymptotic exponent. To obtain the
+prefactor $2$, we allocate a fixed dimension in reverse coordinate
+order and verify a binary entropy inequality by exact arithmetic.
+The main results are formalized in Lean~4.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction}
+Let $A$ be a nonempty subset of $G=\F_2^n$. How many cosets of a
+single subspace $H$ with $|H|\le |A|$ are needed to cover $A$?
+Writing $\pi_H:G\to G/H$ for the quotient map, we set
+\[
+ \N(A)=\min_{\substack{H\le G\\ |H|\le |A|}}|\pi_H A|,
+ \qquad K=K_A=\frac{|A+A|}{|A|}.
+\]
+The quantity $K$ is the doubling constant of $A$. Write $a=|A|$,
+$t=\log a$ and $L=\log K$, with logarithms to base two.
+A \emph{downset} is closed under changing ones to zeros. A
+\emph{shift-minimal downset} (SMD) is also closed under moving ones
+to earlier vacant positions.
+
+Green and Tao \cite[Theorems~1.8--1.11]{GT} first proved polynomial
+covering bounds for these classes, with exponents $46$ for downsets
+and $30$ for SMDs. Gowers, Green, Manners and Tao
+\cite[Theorem~1.2]{GGMT} proved Marton's conjecture in characteristic
+two, giving $\N(A)\le 2K^{12}$ for every nonempty $A\subseteq\F_2^n$.
+In particular, their theorem lowered the exponent for both classes
+to $12$. Liao \cite[Theorem~2]{Liao} improved the general bound to
+$2K^9$. For subsequent work on the general exponent, see Song and
+Yue \cite{SY} and the references in \cite[Problem~18a]{OP}.
+
+We prove $\N(A)\le 2K^2$ for every downset, with $H$ a coordinate
+subspace of dimension $\lfloor t\rfloor$ (Corollary~\ref{fix:main}).
+For downsets this improves both the Green--Tao bounds and the
+general estimates above. The exponent $2$ is optimal even for SMDs.
+Green and Tao obtained the lower exponent $1.46601$ from one
+Hamming ball. Iqbal \cite{Iqbal} reached $2$ with a union of two
+balls. We refine his construction to determine the exact covering
+number and the asymptotic cost per copy for our examples.
+
+For each $A$ define $R(A)=\lim_{j\to\infty}j^{-1}\log\N(A^{\times j})$.
+The limit exists by Theorem~\ref{hull:limits}. Let $\mathcal D$ consist
+of all nonempty downsets in all dimensions. Our results give
+\begin{equation}\label{intro:two}
+ \inf\{C:\N(A)\le2K_A^C\ \forall A\in\mathcal D\}
+ =\limsup_{\substack{A\in\mathcal D\\K_A\to\infty}}\frac{\log\N(A)}{\log K_A}
+ =\sup_{\substack{A\in\mathcal D\\K_A>1}}\frac{R(A)}{\log K_A}=2.
+\end{equation}
+The same identities hold when $\mathcal D$ is restricted to SMDs.
+
+\smallskip
+\noindent\textit{From projections to covers.}
+For a binary random vector $X$, let $\HH(X)$ denote its Shannon
+entropy in bits. We use the entropy chain rule and the fact that
+conditioning reduces entropy \cite[Chapter~2]{CT}. For an independent
+copy $X'$ of $X$, the entropic Ruzsa distance from $X$ to itself
+is $d[X;X]=\HH(X+X')-\HH(X)$ \cite[Eq.~(1.2)]{GMT}.
+For the uniform law $U_A$ put $d=d[U_A;U_A]$. Conditioning on one
+summand and bounding the entropy of the sum by $\log|A+A|$ give
+$0\le d\le L$.
+
+The key estimate, Theorem~\ref{fix:projection}, applies to any $X$
+supported on $A$. For $k=\lfloor\HH(X)\rfloor$ it gives
+\[
+ \max_{|J|=k}\log\lvert\{x_J:x\in A\}\rvert
+ \ge\HH(X)-d[X;X]-1.
+\]
+If $A$ is a downset, extending each projected word by zeros gives a
+point of $A$ in the coordinate subspace $H$ spanned by the chosen
+coordinates. Moreover, translating $A\cap H$ by one point of $A$
+from each occupied coset gives disjoint subsets of $A+A$. Taking
+$X=U_A$ therefore gives a single $H$ of dimension $\lfloor t\rfloor$ with
+\[
+ |A\cap H|\ge a\,2^{-d-1},\qquad
+ |\pi_H A|\le 2K\,2^d\le 2K^2.
+\]
+The downset assumption enters only in passing from a projection to
+a section. The quadratic covering bound for general sets remains open.
+
+Sections~\ref{hull:sec} and~\ref{two:sec} establish the formula for
+$R(A)$ and the matching lower bounds. The random projection argument
+of Section~\ref{mask:sec} proves the last two equalities in
+\eqref{intro:two} without computation. Section~\ref{fix:sec} fixes
+the dimension to obtain the uniform bound. Only this last step
+uses the numerical estimates of Lemma~\ref{fix:numeric}.
+
+\section{Products of sections and projections}\label{hull:sec}
+For $V\le\F_2^n$ let $m_A(V)=\max_x|A\cap(x+V)|$. Two costs
+measure how much of $A$ lies in a largest section and how densely
+that section fills its coset. For $0\le\alpha\le1$ set
+\[
+ r_-(V)=t-\log m_A(V),\quad r_+(V)=\dim V-\log m_A(V),\quad
+ F_\alpha=\min_V\{(1-\alpha)r_-(V)+\alpha r_+(V)\}.
+\]
+For $0\le k\le n$, let
+\[
+ b_A(k)=\log\max_{\dim V=k}m_A(V),\qquad
+ q_A(k)=\log\min_{\dim V=k}|\pi_V A|.
+\]
+Write $b_k=b_A(k)$, $q_k=q_A(k)$,
+$g=\operatorname{conc}(b)$ for the least concave majorant, and
+$f=\operatorname{conv}(q)$ for the greatest convex minorant on $[0,n]$.
+Put
+\[
+ P=\min_V\max(r_-,r_+),\qquad D=\max_{0\le\alpha\le1} F_\alpha .
+\]
+Extension by one dimension or subdivision into two translates gives
+$0\le b_{k+1}-b_k\le1$ and $0\le q_k-q_{k+1}\le1$. For $k_0=\lfloor t\rfloor$,
+$\log\N(A)=q_{k_0}$. Point counting gives
+\begin{equation}\label{hull:sandwich}
+ t-b_k\le q_k\le L+t-b_k .
+\end{equation}
+Indeed any fiber has size at most $2^{b_k}$. For the other inequality take a
+maximal fiber $B$ of size $2^{b_k}$ and choose one $x\in A$ in each occupied
+coset of its direction. The translates $x+B$ are disjoint subsets of $A+A$.
+
+\begin{theorem}\label{hull:limits}
+For every $A$ one has
+\begin{align}
+ \lim_{j\to\infty}j^{-1}P(A^{\times j})&=D(A)=t-g(t),\label{hull:d}\\
+ \lim_{j\to\infty}j^{-1}\log\N(A^{\times j})&=R(A)=f(t),\qquad D\le R\le L+D.\label{hull:r}
+\end{align}
+If $e_k=t+L-b_k-q_k$, then $0\le e_k\le L$ and
+\begin{equation}\label{hull:slack}
+ \log\N(A)=L+D+g(t)-b_{k_0}-e_{k_0}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $A\subseteq G_1$, $B\subseteq G_2$ one has the two exact convolutions
+\begin{align}
+ b_{A\times B}(k)&=\max_{i+j=k}(b_A(i)+b_B(j)),\label{hull:max}\\
+ q_{A\times B}(k)&=\min_{i+j=k}(q_A(i)+q_B(j)).\label{hull:min}
+\end{align}
+Project a $k$-dimensional subspace $H\le G_1\oplus G_2$ on the first factor,
+with image $V$ of dimension $i$ and vertical kernel $W$ of dimension $j$.
+Any translate of $H$ projects to a translate of $V$ and has vertical fibers parallel to $W$,
+giving the upper bound in \eqref{hull:max}. In each occupied $V$-coset fix one $x\in A$.
+The set $\{x\}\times B$ occupies $|\pi_W B|$ distinct $H$-cosets, and different
+$V$-cosets contribute disjointly. This proves the lower bound in \eqref{hull:min}.
+Products of optimizing subspaces give the reverse bounds.
+
+At fixed dimension, maximizing $m_A$ minimizes both costs. Hence
+\[
+ P=\min_k(\max(t,k)-b_k),\qquad
+ F_\alpha=t-\max_k\{b_k+\alpha(t-k)\}.
+\]
+The slopes of the linear pieces of $g$ lie in $[0,1]$. For each
+$\alpha$ the line of slope $\alpha$ lying just above all the data
+$(k,b_k)$ has height $t-F_\alpha$ at $t$. A supporting line there
+therefore gives $D=t-g(t)$.
+By \eqref{hull:max}, $b_{A^{\times j}}(k)\le jg(k/j)$.
+Monotonicity and the unit Lipschitz bound imply
+$\max(t,x)-g(x)\ge t-g(t)$ for all $x$. For the reverse bound choose contact
+indices $l,r$ on an affine segment of $g$ containing $t$, and take dimensions
+$l,r$ in the $j$ factors in proportions $(r-t)/(r-l),(t-l)/(r-l)$, rounding one
+multiplicity to an integer. The total dimension differs from $jt$ by at most $n$,
+and the sum of the $b$ values differs from $jg(t)$ by at most $n$. At a contact
+index one may use just that index. This proves \eqref{hull:d}.
+
+The dimension budget for $A^{\times j}$ is $\lfloor jt\rfloor$.
+By \eqref{hull:min} and Jensen, $j^{-1}\log\N(A^{\times j})
+\ge f(\lfloor jt\rfloor/j)$. On a supporting segment of $f$ take the same
+two-index construction, rounding the number of higher dimensions down.
+The dimension is admissible and the objective is at most $jf(t)+n$.
+This proves the limit. Taking convex minorants in \eqref{hull:sandwich}
+gives $t-g\le f\le L+t-g$. Substitution of $e_{k_0}$ gives \eqref{hull:slack}.
+\end{proof}
+
+
+\section{A quadratic obstruction from two Hamming balls}\label{two:sec}
+Identify a word with its support in $[N]=\{1,\ldots,N\}$. Write
+$B(n,r)$ for the binary Hamming ball of radius $r$ about zero and
+$V(n,r)=|B(n,r)|$. In the single-ball construction of Green and Tao
+\cite[Section~4]{GT}, the exponent is at least $1.46601$.
+Proposition~\ref{two:single} shows that a single ball cannot attain
+exponent $2$ as $K\to\infty$.
+
+We retain the ambient dimension $16m^6+m$ of Iqbal's two-ball
+construction \cite{Iqbal}. We enlarge the smaller radius from $m$ to
+$m^2\lceil\log m\rceil$ so that every quotient of rank $O(m)$ is
+surjective on the set and the additive loss in the tensor-power
+rate tends to zero. We also lower the volume threshold for the
+larger ball by a factor $1-1/m$ to control the integer rounding
+in the covering number.
+
+\begin{lemma}\label{two:surj}
+Let $B(N,r)\subseteq A\subseteq\F_2^N$, where $1\le r\le N$, and put
+$D_0=N-\log|A|$. Then
+\begin{align}
+ q_A(k)&=N-k \quad (N-k\le r),\label{two:all}\\
+ (1-D_0/r)D_0&\le R(A)\le D_0 .\label{two:convex}
+\end{align}
+If $\lceil D_0\rceil\le r$, then
+$\N(A)=2^{\lceil D_0\rceil}$.
+Moreover $A+H=\F_2^N$ whenever $\log|\pi_H A|+D_0\le r$.
+\end{lemma}
+\begin{proof}
+For a quotient of rank $l$ select $l$ coordinate vectors whose images
+are a basis. All sums of at most $r$ of these vectors belong to $A$.
+This proves \eqref{two:all}. For $l\ge r$, point counting gives
+$q_A(N-l)\ge l-D_0\ge (1-D_0/r)l$. The same affine minorant
+works for $l\le r$. Apply \eqref{hull:r}, using $q_A(k)\le N-k$
+for the upper bound. Finally $N-\dim H\le\log|\pi_H A|+D_0$.
+\end{proof}
+
+For comparison with the unrestricted problem, define
+\[
+ C_{(2)}=\inf\{C:\N(A)\le 2K_A^C\ \text{for every } A\},\qquad
+ C_\otimes=\sup_{A:\,K_A>1}\frac{R(A)}{\log K_A},
+\]
+where $A$ ranges over all nonempty binary sets in all dimensions.
+
+\begin{theorem}\label{two:lower}
+There are shift-minimal downsets $A_m\subseteq\F_2^{N_m}$ for which,
+as $m\to\infty$,
+\begin{align}
+ K_{A_m}&=(2+o(1))2^m,\qquad \N(A_m)=2^{2m+1},
+ &R(A_m)&=2m+o(1).\label{two:rates}
+\end{align}
+In particular
+\[
+ \lim_{m\to\infty}\frac{\N(A_m)}{K_{A_m}^2}=\frac12,\qquad
+ \lim_{m\to\infty}\frac{2^{R(A_m)}}{K_{A_m}^2}=\frac14,\qquad
+ 2\le C_\otimes\le C_{(2)} .
+\]
+For each fixed $c>0$, for all sufficiently large $m$, every $H$
+with $|\pi_H A_m|\le K_{A_m}^c$ satisfies
+\[
+ A_m+H=\F_2^{N_m},\qquad
+ \frac{|A_m+H|}{|A_m|}=(1/4+o(1))K_{A_m}^2 .
+\]
+\end{theorem}
+\begin{proof}
+Set $n=16m^6$, $N_m=n+m$, $r=m^2\lceil\log m\rceil$ and take $s$ maximal with
+\[
+ V(n,s)\le (1-1/m)2^{n-m}.
+\]
+All assertions below concern sufficiently large $m$. Put
+\begin{equation}\label{two:set}
+ A_m=\big(B(n,s)\times\{0\}^m\big)\cup B(n+m,r).
+\end{equation}
+Both summands of this union are SMDs in the displayed coordinate order.
+We record a bound on consecutive volumes. Let $\eta=\sqrt{m/n}$.
+For $Z$ a sum of $n$ independent fair bits and $u\ge0$, the
+Hoeffding bound \cite{Hoeffding} gives
+\[
+ \Pr(Z\le n/2-u)\le\exp(-2u^2/n).
+\]
+Indeed $\E e^{\lambda(n/2-Z)}=\cosh(\lambda/2)^n
+\le e^{n\lambda^2/8}$ by the power series. Apply Markov's inequality
+with $\lambda=4u/n$. Taking $u=\sqrt{nm}$ and using symmetry at the
+center gives $n/2-\sqrt{nm}-1\le s<n/2$.
+For integers $s\le j\le s+r$ and $j-\lfloor 1/\eta\rfloor\le i\le j$
+we have
+\[
+ \frac{\binom n{i-1}}{\binom ni}=\frac{i}{n-i+1}\ge1-O(\eta).
+\]
+Multiplying at most $\lfloor1/\eta\rfloor$ such ratios shows that
+each of the last $\lfloor1/\eta\rfloor$ terms in $V(n,j)$ is at
+least a fixed positive multiple of $\binom nj$.
+As $\binom n{j+1}/\binom nj=O(1)$, this gives
+$V(n,j+1)\le(1+O(\eta))V(n,j)$. By maximality of $s$,
+\[
+ V(n,s)=(1-1/m+O(\eta))2^{n-m},\qquad
+ V(n,s+r)\le e^{O(r\eta)}V(n,s)=(1+o(1))2^{n-m}.
+\]
+We used $r\eta=O(m^{-1/2}\log m)=o(1)$.
+Also $V(n+m,r)\le(n+m+1)^r=2^{O(m^2(\log m)^2)}$.
+Hence
+\[
+ 2^{n-m-1}<a_m=|A_m|<2^{n-m},\qquad
+ D_0=N_m-\log a_m=2m+O(1/m).
+\]
+In particular $\lceil D_0\rceil=2m+1$.
+
+Over the zero label in the last $m$ coordinates, the sumset is
+$B(n,2s)$. Over a nonzero label $y$ of weight $j$ its fiber is
+$B(n,s+r-j)$. Indeed the mixed sum supplies this ball, and
+$B(n+m,2r)$ contributes only a subset since $s\ge r$. Thus
+\begin{equation}\label{two:sum}
+ |A_m+A_m|=V(n,2s)+\sum_{j=1}^{m}\binom mj V(n,s+r-j).
+\end{equation}
+The first term is $(1-o(1))2^n$ by symmetry and the same binomial
+bound. The remaining terms together lie between $(2^m-1)V(n,s)$
+and $(2^m-1)V(n,s+r)$. This gives $K_{A_m}=(2+o(1))2^m$.
+Apply Lemma~\ref{two:surj}, noting $D_0^2/r=o(1)$ and
+$c\log K_{A_m}+D_0=O_c(m)<r$. In particular,
+$R(A_m)/\log K_{A_m}\to2$. If $C$ is admissible for $C_{(2)}$,
+then $\log\N(A^{\times j})\le1+jC\log K_A$ since doubling constants
+multiply. Dividing by $j$ and taking the limit gives
+$C_\otimes\le C_{(2)}$.
+\end{proof}
+
+\begin{example}\label{two:exact}
+An explicit finite instance of \eqref{two:set} uses
+$n=65536$, $m=16$, $s=32233$ and $r=33$ in place of the asymptotic
+parameters. Writing $F$ for the right side of \eqref{two:sum}, we get
+\[
+ a=V(n,s)+V(n+m,r)-V(n,r),\qquad
+ 2^{n-m-1}<a<2^{n-m},\qquad F^9<2^{160}a^9.
+\]
+These integer comparisons are checked in
+\texttt{anc/verify\_two\_balls.py} by summing binomial coefficients
+using $\binom n{j+1}=\binom nj(n-j)/(j+1)$.
+Hence $\N(A)=2^{33}>2K^{9/5}$ by Lemma~\ref{two:surj}.
+\end{example}
+
+These examples also show that the upper bound in \eqref{hull:r}
+is asymptotically sharp. Indeed $D(A_m)\ge R(A_m)-L=m-O(1)$.
+The first $n$ coordinates in \eqref{two:set} give
+$r_-=o(1)$ and $r_+=m+o(1)$. Since $D\le P$ by definition, we get
+\[
+ D(A_m)/L\longrightarrow1,\qquad P(A_m)/L\longrightarrow1,\qquad
+ (R(A_m)-D(A_m))/L\longrightarrow1 .
+\]
+In particular the coefficient of $L$ in $R\le D+L$ cannot be reduced
+with the coefficient of $D$ fixed at one.
+
+\begin{proposition}\label{two:single}
+Along single balls $B(n,s)$ with $K\to\infty$ the upper limit of
+$\log\N/\log K$ is less than $1.93$.
+\end{proposition}
+\begin{proof}
+Write $h(p)=-p\log p-(1-p)\log(1-p)$ with $0\log0=0$, and
+$h_*(p)=h(\min(p,1/2))$ for $p\ge0$. We use the bounds
+\begin{equation}\label{two:bin}
+ (b+1)^{-1}2^{b h_*(i/b)}\le V(b,i)\le 2^{b h_*(i/b)}
+ \qquad (b\ge1,\ i\ge0).
+\end{equation}
+For integer $i<b/2$, weight the layers by the probabilities of
+individual words for independent bits of mean $i/b$. The layer $i$
+has maximal probability and the probabilities per word on the ball
+are at least $2^{-b h(i/b)}$. For $i\ge b/2$ use symmetry.
+
+Take a subsequence with $s/n\to p$. We have $\log\N\le\min(t,n-t+1)$.
+If $p\ge1/4$, then $V(n,2s)\ge 2^{n-o(n)}$; for $p>1/4$ it is
+at least $2^{n-1}$ eventually. Thus the limiting upper bound is one,
+using $n-t\asymp n$ at $p=1/4$. If $p=0$, then
+$\log V(n,s)=s\log(n/s)+O(s)$ by
+$(n/s)^s\le\binom ns$ and \eqref{two:bin}, and likewise for $2s$.
+The upper bound is again one. For $0<p<1/4$ the ratio is at most
+\[
+ \frac{\min(h(p),1-h(p))}{h(2p)-h(p)}+o(1).
+\]
+The quotient $2h'(2p)/h'(p)$ decreases on $(0,1/4)$, since it equals
+$2-2\log(2(1-p)/(1-2p))/\log((1-p)/p)$. Extend this derivative
+ratio by zero up to $1/2$ for $h_*(2p)$. Averaging against $h'(x)$
+on $(0,p)$ and $(p,1/2)$, respectively, shows that both
+$h(2p)/h(p)$ and $(1-h(2p))/(1-h(p))$ decrease on $(0,1/4)$.
+Use $h(p)$ in the numerator for $p\le 11/100$ and $1-h(p)$ for
+$p\ge 11/100$. Both bounds are less than $1.93$ at the junction since
+$0.4999<h(11/100)<0.5000$ and $h(22/100)>0.7600$, by raising
+the corresponding inequalities to the $10000$th power after
+exponentiating. The script \texttt{anc/verify\_two\_balls.py}
+checks these integer comparisons as well.
+\end{proof}
+
+\section{Coordinate traces and the exponent for downsets}\label{mask:sec}
+For $I\subseteq[n]$, write $E_I=\langle e_i:i\in I\rangle$ and
+$\operatorname{tr}_I A=\{x_I:x\in A\}$. We first prove a projection inequality for
+arbitrary binary sets. For a downset these projections are sections,
+which is what permits us to recover a covering subspace.
+
+\begin{lemma}[A binary comparison]\label{mask:bit}
+For $p,q\in[0,1/2]$, set $p*q=p+q-2pq$ and
+$\psi_s(p)=s h_*(p/s)$ for $s>0$, $\psi_0(p)=0$.
+Then $s\mapsto\psi_s(p)$ is concave and
+\begin{equation}\label{mask:scalar}
+ h(p)+h(q)-h(p*q)\le\psi_{h(q)}(p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Concavity for $s>0$ follows by taking the perspective of the concave
+function $h_*$. Since $0\le\psi_s(p)\le s$, this extends to $s=0$.
+Put $s=h(q)$. If $s=0$ we have equality. For $p\ge s/2$ use
+$h(p*q)\ge h(p)$.
+On $[0,s/2]$, the function $h(p*q)-s$ is concave, whereas
+$h(p)-s h(p/s)$ is convex since its derivative is
+$\log((1-p)/(s-p))$. Both vanish at zero and the first dominates
+the second at $s/2$.
+\end{proof}
+
+\begin{theorem}[Random coordinate projection]\label{mask:trace}
+Let $X,Y$ be independent binary vectors of length $n$ with $X$
+supported on $A$. Fix a coordinate order and let $Y_{<i}$ denote
+the coordinates preceding $i$. Set
+$s_i=\HH(Y_i\mid Y_{<i})$, and include $i$ in $I$ independently
+with probability $s_i$. Then
+\begin{equation}\label{mask:projection}
+ \E\log\lvert \operatorname{tr}_I A\rvert\ \ge\
+ \HH(X)+\HH(Y)-\HH(X+Y).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The right side of \eqref{mask:projection} equals $\HH(X\mid X+Y)$.
+We first bound it coordinate by coordinate, then couple a sample
+of $X$ to the random set $I$ to realize that bound.
+Write $P_i$ for the smaller conditional bit probability of $X_i$
+given $X_{<i}$, and $Q_i$ for the analogous random variable for $Y$.
+Since $P_i,Q_i$ are independent and $s_i=\E h(Q_i)$,
+\begin{align}
+ \HH(X+Y)
+ &\ge\sum_i\HH(X_i+Y_i\mid X_{<i},Y_{<i})
+   =\sum_i\E h(P_i*Q_i)\notag\\
+ &\ge\HH(X)+\HH(Y)-\sum_i\E\psi_{s_i}(P_i).
+ \label{mask:chain}
+\end{align}
+For the last inequality apply Lemma~\ref{mask:bit} and Jensen
+conditionally on $P_i$.
+
+To realize the last sum, couple a new sample $\widetilde X\sim X$
+to the product mask $I$. Generate the mask bits in order, independently
+of the joint past. At history $\widetilde X_{<i}$ let $p$ be the
+probability of a less likely bit in the original law, breaking ties
+deterministically. For $0<s_i<1$, assign that bit conditional probability
+\[
+ \begin{cases}
+ u=\min\{p/s_i,1/2\}, & i\in I,\\
+ (p-s_i u)/(1-s_i), & i\notin I.
+ \end{cases}
+\]
+Both numbers lie in $[0,1/2]$, and their mixture is $p$.
+For $s_i\in\{0,1\}$ retain the original transition.
+Thus $\widetilde X$ has the required law. Future mask bits are
+independent of the current joint history. Consequently
+\[
+ \E\log\lvert \operatorname{tr}_I A\rvert\ \ge\HH(\widetilde X_I\mid I)
+ \ge \sum_{i:s_i>0}s_i\,\HH(\widetilde X_i\mid
+            \widetilde X_{<i},I,\ i\in I)
+ =\sum_i\E\psi_{s_i}(P_i).
+\]
+The second inequality conditions on all previous bits in place of
+the selected previous bits. This proves \eqref{mask:projection}.
+\end{proof}
+
+\begin{lemma}[Fluctuation of the dimension]\label{mask:var}
+For $Y$ and $I$ as above,
+\begin{equation}\label{mask:sigma}
+ \E|I|=\HH(Y),\qquad
+ \operatorname{Var}|I|=\sum_i s_i(1-s_i)\le 2d[Y;Y].
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0\le p\le1/2$ we claim
+\begin{equation}\label{mask:half}
+ h(2p(1-p))-h(p)\ge\tfrac12 h(p)(1-h(p)).
+\end{equation}
+For $0<p\le1/64$ put $u=\log(1/p)\ge6$. Concavity gives
+\[
+ h(2p(1-p))-h(p)
+ \ge p(1-2p)h'(2p(1-p))
+ \ge \tfrac{31}{32}p(u-2)\ge\tfrac12 p(u+3/2)\ge\tfrac12 h(p).
+\]
+For the rest write $x=1-2p$ and use the series
+\[
+ F(x)=1-h((1-x)/2)=\sum_{j\ge1}c_j x^{2j},
+ \qquad c_j=\frac{1}{(2j)(2j-1)\ln 2},\qquad \sum_jc_j=1 .
+\]
+It follows by integrating the series for $F'$ and taking limits.
+Thus $F(x^2)\le x^2 F(x)$ and $h(p)/(4p(1-p))=
+\sum_jc_j(1+x^2+\cdots+x^{2j-2})$ decreases in $p$.
+At $p=1/64$ it is at most $(6+3/2)64/(4\cdot63)<2$.
+Thus for $p\ge1/64$ we have
+\[
+ h(2p(1-p))-h(p)=F(x)-F(x^2)\ge4p(1-p)F(x)
+ \ge\tfrac12 h(p)(1-h(p)),
+\]
+which proves \eqref{mask:half}.
+
+For independent copies $Q,Q'$ of $Q_i$ let $W=1-2Q$.
+By Cauchy--Schwarz,
+\[
+ 1-\E h(Q*Q')=\sum_j c_j(\E W^{2j})^2
+ \le \E F(W^2).
+\]
+More precisely, if the index $j$ has law $(c_j)$, Jensen gives
+\begin{align*}
+ \sum_j c_j(\E W^{2j}-(1-s_i))^2
+ &\le\E\sum_j c_j(W^{2j}-F(W))^2\\
+ &=\E(F(W^2)-F(W)^2)
+ \le\tfrac12\E[h(Q)(1-h(Q))]
+ \le\tfrac12 s_i(1-s_i).
+\end{align*}
+The left side is $1-\E h(Q*Q')-(1-s_i)^2$.
+Hence $\E h(Q*Q')\ge s_i+s_i(1-s_i)/2$.
+Sum the first line of \eqref{mask:chain} with two copies of $Y$.
+\end{proof}
+
+\begin{theorem}[Downsets]\label{mask:main}
+Suppose $A$ is a nonempty downset. With $k=\lfloor t\rfloor$,
+$\theta=t-k$ and $I$ as in Theorem~\ref{mask:trace} for $Y=U_A$,
+there exists $J\subseteq[n]$ of size $k$ such that
+\begin{align}
+ \log |A\cap E_J|&\ge t-d-\rho,\qquad
+ \log|\pi_{E_J} A|\le L+d+\rho,\label{mask:bound}\\
+ \rho&=\E(|I|-k)_+\le
+ \tfrac12(\theta+\sqrt{\theta^2+2d}).\label{mask:rho}
+\end{align}
+Moreover $D(A)\le d$ and $R(A)\le L+d$. In particular
+\begin{equation}\label{mask:sharp}
+ \limsup_{\substack{A\ {\rm downset}\\K_A\to\infty}}
+ \frac{\log\N(A)}{\log K_A}
+ =\sup_{\substack{A\ {\rm downset}\\K_A>1}}\frac{R(A)}{\log K_A}=2 .
+\end{equation}
+Both equalities hold also with downsets replaced by SMDs.
+\end{theorem}
+\begin{proof}
+Identify $\operatorname{tr}_I A$ with $A\cap E_I$ by filling the remaining positions
+with zeros. Deleting a coordinate from a trace divides its size by
+at most two. With independent $X,Y\sim U_A$ this gives
+\[
+ \max_{|J|=k}\log|A\cap E_J|
+ \ \ge\ \E[\log\lvert \operatorname{tr}_I A\rvert-(|I|-k)_+]\ \ge\ t-d-\rho.
+\]
+For a maximizing $J$, the translates of $A\cap E_J$ by one representative
+in $A$ of each occupied $E_J$-coset are disjoint in $A+A$.
+This proves the second bound with the same $J$. For \eqref{mask:rho} use
+$2\rho=\theta+\E\big||I|-k\big|$ and Lemma~\ref{mask:var}.
+For the unrounded estimate,
+$g(t)\ge\E g(|I|)\ge\E\log\lvert \operatorname{tr}_I A\rvert\ge t-d$.
+Apply Theorem~\ref{hull:limits}. Since $d\le L$ the upper
+bounds follow. Theorem~\ref{two:lower} supplies both lower bounds.
+\end{proof}
+For an SMD one can take $J=[k]$. Left shifts send any section on
+$k$ coordinates injectively into the section on $[k]$. This choice
+also minimizes the number of occupied cosets among all subspaces of
+dimension $k$. Indeed, for any such subspace $H$, choose $n-k$
+coordinate vectors whose images form a basis of $G/H$. The section
+on these coordinates maps injectively to $G/H$. By left shifts it
+has size at least that of the section on the last $n-k$ coordinates,
+which equals $|\pi_{E_{[k]}}A|$ by downward closure.
+
+
+\section{A fixed dimension and the uniform exponent for downsets}\label{fix:sec}
+The random set in Theorem~\ref{mask:trace} has the desired size only
+in expectation. Trimming it to size $\lfloor t\rfloor$ can cost
+$O(\sqrt d+1)$ bits in Theorem~\ref{mask:main}. We reduce this loss
+to one bit by assigning fractional weights of fixed total mass to
+the coordinates. We generate the sample in forward order and assign
+the weights in reverse order. This lets us control the correlation
+of each weight with the entropy contributed by its coordinate.
+
+\begin{theorem}[Fixed-size projection]\label{fix:projection}
+Let $X$ be any law supported on a nonempty $A\subseteq\F_2^n$,
+$T=\HH(X)$ and $k=\lfloor T\rfloor$. Then
+\begin{equation}\label{fix:trace}
+ \max_{|J|=k}\log\lvert \operatorname{tr}_J A\rvert\ge T-d[X;X]-1.
+\end{equation}
+\end{theorem}
+\begin{corollary}[Sharp uniform exponent for downsets]\label{fix:main}
+If $A$ is a downset, there is a coordinate subspace $H$ of dimension
+$\lfloor t\rfloor$ satisfying
+\begin{equation}\label{fix:cover}
+ |A\cap H|\ge 2^{-1-d}a,\qquad
+ |\pi_H A|\le 2K\,2^d\le2K^2.
+\end{equation}
+In particular the infimum of exponents with prefactor $2$ equals $2$
+for downsets and for SMDs. The same conclusion holds for the class of
+all invertible affine images of downsets.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{fix:projection} with $X=U_A$.
+Take $H=E_J$ for a maximizing $J$ and use the disjoint translates
+in the proof of Theorem~\ref{mask:main}. Covering numbers are invariant
+under invertible affine maps, and Theorem~\ref{two:lower} rules out
+every exponent less than two.
+\end{proof}
+
+\subsection{A binary estimate with partial selection}
+Use $h$ as in Proposition~\ref{two:single}. Throughout this section
+$f$ denotes the binary entropy deficit. Put
+\[
+ f(p)=1-h(p),\quad v(p)=2h(p)-h(p)^2-h(2p(1-p)),\quad
+ \alpha=\frac{27}{50},\qquad \lambda_s=\frac{9-5s}{20}.
+\]
+For $0<s<1$, $0\le p\le1/2$ and
+$0\le z\le\min\{p/s,(1/2-p)/(1-s)\}$ define
+\begin{align*}
+ u&=p+(1-s)z,\qquad w=p-sz,\\
+ G_s(p,z)&=(\alpha+(1-\alpha)s)\frac{h(u)-h(p)}{1-s}
+          -(1-\alpha)\big(h(p)-h(w)\big),\\
+ W_s(p)&=\lambda_s(1-s)h(p)+(1-\lambda_s)s f(p).
+\end{align*}
+Thus $su+(1-s)w=p$. We will use the following numerical lemma.
+\begin{lemma}\label{fix:numeric}
+For every $0\le p\le1/2$,
+\begin{align}
+ 0\le v(p)&\le\min\{0.22h(p)f(p),\ 0.4h(p)f(p)^2\},\label{fix:small}\\
+ v(p)&\le W_s(p)\max_z G_s(p,z)\qquad(0<s<1).\label{fix:boost}
+\end{align}
+\end{lemma}
+
+Let $P,P'$ be independent copies of a finitely supported random
+variable taking values in $[0,1/2]$ and let
+$s=\E h(P)$. Define the excess
+\[
+ \delta(P)=2s-s^2-\E h(P*P').
+\]
+With the coefficients $c_j$ of Lemma~\ref{mask:var} and $Z=1-2P$,
+\[
+ \delta(P)=\sum_{j\ge1}c_j\big(\E Z^{2j}-(1-s)\big)^2,\qquad
+ v(p)=\sum_{j\ge1}c_j\big((1-2p)^{2j}-f(p)\big)^2 .
+\]
+The triangle inequality in the weighted Euclidean norm gives
+$\sqrt{\delta(P)}\le\E\sqrt{v(P)}$. Using \eqref{fix:small}
+and the concavity of $\sqrt x(1-x)$ on $[0,1]$ we obtain
+\begin{equation}\label{fix:prefix}
+ \delta(P)\le\min\{0.22s(1-s),\ 0.4s(1-s)^2\}.
+\end{equation}
+For $0<s<1$, take a maximizing $z=z(P)$ in \eqref{fix:boost}.
+The admissible interval is compact and $G_s$ is continuous there.
+Cauchy--Schwarz and
+$\E W_s(P)=s(1-s)$ imply
+\[
+ \delta(P)\le s(1-s)\E G_s(P,z(P)).
+\]
+The resulting weighted sum of conditional entropies satisfies
+\begin{align}
+ &s(s+\alpha(1-s))\E h(u)+(1-s)(s-\alpha s)\E h(w)
+ \notag\\[-2pt]
+ &\hspace{35mm}=s^2+s(1-s)\E G_s(P,z(P))
+ \ge s^2+\delta(P).\label{fix:local}
+\end{align}
+The identity follows by collecting coefficients. For $s=0$ or $s=1$
+take $u=w=P$. The inequality between the first and last expressions
+in \eqref{fix:local} then holds with equality.
+
+\subsection{A reverse allocation of the dimension}
+The initial coordinates will absorb any remaining discrepancy in
+the total weight. Empty sums are zero.
+\begin{lemma}\label{fix:reverse}
+Let $s_i\in[0,1]$, $T=\sum_i s_i$, $a_i=s_i(1-s_i)$,
+$V_j=\sum_{i\le j}a_i$, and $M_i$ be independent Bernoulli
+variables of means $s_i$. Let $b$ be the first index with
+$V_b\ge9/4$, or $b=n$ if none exists. There are random
+$r_i\in[0,1]$ of sum $T$, satisfying
+\begin{align}
+ \E(r_i\mid M_1,\ldots,M_i)&=s_i+\alpha(M_i-s_i)
+ &&(i>b),\label{fix:reverse-e}\\
+ r_i&=s_i+a_i g_b &&(i\le b),\label{fix:head}
+\end{align}
+where $\E g_b=0$, $|g_b|\le1$, and $\E g_b^2\le1/5$.
+\end{lemma}
+\begin{proof}
+Start at $g_n=0$. Given $g_i$ depending only on $M_{>i}$,
+choose $\Delta_i=\Delta_i(g_i)$ with
+\[
+ 0\le\Delta_i\le \min(3/4,1-|g_i|),\qquad \E\Delta_i=\alpha.
+\]
+For $i=n,\ldots,b+1$ put
+\begin{equation}\label{fix:rec}
+ r_i=s_i+a_i g_i+\Delta_i(M_i-s_i),\qquad
+ g_{i-1}=g_i-\frac{\Delta_i(M_i-s_i)}{V_{i-1}} .
+\end{equation}
+Since $V_{i-1}\ge9/4$, we have $|g_{i-1}|\le1$.
+The two values of $M_i$ give $0\le r_i\le1$ using
+$\Delta_i\le1-|g_i|$. The first and second moments satisfy
+$\E g_j=0$ and, at every stage $j\ge b$ when $b<n$,
+\begin{align*}
+ \E g_j^2
+ &=\sum_{i>j}\frac{a_i\E\Delta_i^2}{V_{i-1}^2}
+ \le\frac{3\alpha}{4}\left(1+\frac{1}{4V_j}\right)
+        \sum_{i>j}\left(\frac1{V_{i-1}}-\frac1{V_i}\right)\\
+ &\le\frac{3\alpha}{4V_j}\left(1+\frac1{4V_j}\right)\le\frac15 .
+\end{align*}
+Here $V_i/V_{i-1}\le1+1/(4V_j)$.
+Since $(|x|-1/4)_+\le x^2$, this validates the choice at the next
+step by the estimate
+\[
+ \E\min(3/4,1-|g_j|)\ge3/4-\E g_j^2\ge0.55>\alpha .
+\]
+Scale the minimum by a deterministic factor to get the specified mean.
+Independence proves \eqref{fix:reverse-e}. The recursion gives
+$r_i-s_i=V_i g_i-V_{i-1}g_{i-1}$, so \eqref{fix:head} restores the
+total exactly. If $b=n$, use $g_b=0$ throughout.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fix:projection}]
+Let $P_i$ be as in Theorem~\ref{mask:trace}, $s_i=\E h(P_i)$ and
+$\delta_i=\delta(P_i)$. Applying the chain rule to independent copies,
+\begin{equation}\label{fix:need}
+ T-d[X;X]\le\sum_i(s_i^2+\delta_i).
+\end{equation}
+Generate the $M_i$ of Lemma~\ref{fix:reverse} and a new sample
+$\widetilde X$ in forward order. On $i\le b$ retain the original
+transition independently of the mask. For $i>b$, conditional on
+$\widetilde X_{<i}$ and $M_i$, give the less likely bit probability
+$u$ if $M_i=1$ and $w$ otherwise, as in \eqref{fix:local}.
+Break ties deterministically. Since $s_i u+(1-s_i)w=p$ at each
+history, averaging over the new mask bit restores the original
+transition. Thus $\widetilde X$ has law $X$.
+
+For each realized mask $m$ put
+\[
+ e_i(m)=\HH(\widetilde X_i\mid\widetilde X_{<i},M=m).
+\]
+Then $e_i=s_i$ for $i\le b$. In general $e_i$ depends only on
+$M_{\le i}$, since future mask bits are independent of the joint
+history. For $i>b$ we may therefore replace $r_i$ in $\E(r_i e_i)$
+by $s_i+\alpha(M_i-s_i)$ using \eqref{fix:reverse-e}. Averaging
+over earlier bits gives the original distribution of the history,
+so \eqref{fix:local} yields
+\[
+ \E(r_i e_i)\ge s_i^2+\delta_i\quad(i>b),\qquad
+ \E(r_i e_i)=s_i^2\quad(i\le b).
+\]
+For any $J$, $\log\lvert \operatorname{tr}_J A\rvert\ge\sum_{i\in J}e_i(m)$
+by conditioning on the full past. Hence the maximum over $|J|=k$
+dominates $\sum_i r_i'e_i(m)$ for \emph{any} $0\le r_i'\le1$
+of sum $k$, by taking the $k$ largest entries.
+
+It remains to remove $\theta=T-k$ units from the $r_i$.
+Let $V=V_b\le5/2$. First remove
+\[
+ l_i=\min\{r_i,\theta a_i/\max(1,V)\}\qquad(i\le b).
+\]
+Remove any remaining amount arbitrarily, obtaining $r'$. Since
+$e_i\le1$, the loss is at most $\theta-\sum_{i\le b}(1-s_i)l_i$.
+We claim that
+\begin{equation}\label{fix:saving}
+ \sum_{i\le b}(1-s_i)\E l_i\ge\theta\sum_{i\le b}\delta_i .
+\end{equation}
+For $a_i>0$, put $B=\max(1,V)$.
+Then $r_i/a_i=1/(1-s_i)+g_b$. If $s_i\ge1/(1+B)$, this is at least
+$1/B$, so the claim holds termwise by $0.4B\le1$ and
+\eqref{fix:prefix}. Otherwise
+\[
+ \E l_i\ge\frac{\theta a_i}{B}\E\min(1,1+g_b)
+ =\frac{\theta a_i}{B}(1-\E|g_b|/2)
+ \ge\frac{0.77\theta a_i}{B}.
+\]
+Now $0.77(1-s_i)/B\ge0.77/(1+B)\ge0.22$, proving the claim.
+Indices with $a_i=0$ contribute zero. Finally
+$\sum_{i\le b}\delta_i\le0.22V\le0.55$. Combining the estimates gives
+\begin{align*}
+ \max_{|J|=k}\log\lvert \operatorname{tr}_J A\rvert
+ &\ge \E\sum_i r_i'e_i
+ \ge T-d[X;X]-\theta-(1-\theta)\sum_{i\le b}\delta_i\\
+ &\ge T-d[X;X]-1.
+\end{align*}
+\end{proof}
+
+
+\subsection{Verification of Lemma~\ref{fix:numeric}}
+\begin{proof}
+All terminating decimals in this proof are exact.
+Writing $x=1-2p$, $f(p)=F(x)$, the series in Lemma~\ref{mask:var} gives
+\begin{equation}\label{fix:tail}
+ 0\le v(p)=F(x^2)-F(x)^2\le x^2 f(p)-f(p)^2
+ \le (2\ln2-1)f(p)^2<0.39 f(p)^2
+\end{equation}
+when $p<1/2$. The two endpoint values of $v$ are zero.
+
+\emph{Near $1/2$.} Suppose $0<x\le1/16$. Then $f(p)\le x^2\le1/256$
+and $h(p)\ge255/256$, so \eqref{fix:small} follows from
+\eqref{fix:tail}. Also $\lambda_s\ge1/5$, whence
+\[
+ W_s(p)-0.8f(p)
+ =(1-s)\big(\lambda_s h(p)-(0.8+0.25s)f(p)\big)\ge0.
+\]
+Choose $z=x/2$. This is admissible since $1-2u=sx$ and
+$1-2w=(1+s)x\le1/8$. The positive series for $F$ gives
+$F(sx)\le s^2 F(x)$. Its coefficients decrease, so
+$c_1y^2\le F(y)\le c_1y^2/(1-y^2)$ for $0\le y<1$.
+Hence $F((1+s)x)\le(64/63)(1+s)^2 F(x)$. Substitution gives
+\[
+ \frac{G_s(p,z)}{f(p)}
+ \ge (\alpha+(1-\alpha)s)(1+s)
+ -(1-\alpha)\big(\tfrac{64}{63}(1+s)^2-1\big)
+ \ge\tfrac12 .
+\]
+For the last inequality, the quadratic in $s$ is concave and its
+values at $0$ and $1$ exceed $1/2$. We conclude that
+$W_s(p)G_s(p,z)\ge0.4 f(p)^2$, as required by \eqref{fix:boost}.
+
+\emph{Near zero.} Let $0<p\le2^{-32}$ and $m=\log(1/p)$.
+For two independent bits of mean $p$ put $b=1-2p(1-p)$.
+Conditioning on their sum modulo two gives
+\begin{align*}
+ v(p)&\le 2h(p)-h(2p(1-p))
+ =2p(1-p)+b h(p^2/b)
+ \le 2p+p^2(2m+1.5)\le2.001p .
+\end{align*}
+Since $mp\le h(p)\le (m+1.5)p$ and $f(p)\ge0.999$, this gives
+\eqref{fix:small}. Take $z=\min(0.4,0.99p/s)$. If $s\ge2^{17}p$,
+then $u\le2p/s$ and $w=0.01p$. Thus $h'(u)\ge15$ and
+$h'(w)-h'(u)\le\log(400/s)$. Integrating the derivatives yields
+\[
+ G_s(p,z)\ge z\big(15\alpha-(1-\alpha)s\log(400/s)\big)
+ \ge 3.96z .
+\]
+Together with $W_s(p)\ge0.54s$ this suffices.
+
+For $s<2^{17}p$ we have $s\le2^{-15}$,
+$W_s(p)\ge0.44mp+0.54s$ and
+\[
+ G_s(p,z)\ge
+ \alpha\left(h(z)-\frac{h(p)}{1-s}\right)
+ -(1-\alpha)sz(m+7)
+ \ge\alpha\big(h(z)-0.01z\big).
+\]
+Indeed $h(u)\ge(1-s)h(z)$ by monotonicity and concavity, and
+$w\ge0.01p$ gives $h'(w)\le m+7$. Both $h(p)/(1-s)$ and
+$sz(m+7)$ are at most $0.002z$ since $z\ge0.99\cdot2^{-17}$,
+$s<2^{17}p$ and $(m+7)2^{-m}$ decreases for $m\ge32$.
+For $z=0.4$ use $h(z)\ge2z$. Otherwise choose $1\le j\le16$
+with $2^j\le s/p\le 2^{j+1}$. Since
+$h(z)/z\ge\log(1/z)+(1-z)/\ln2\ge j+0.86$, we get
+\[
+ W_s(p)G_s(p,z)/p
+ \ge0.99\alpha(j+0.8)(0.54+0.44\cdot32/2^{j+1})>2.001
+\]
+by the sixteen integer comparisons.
+
+\emph{The compact interval.} Here are the enclosure formulas and the
+full subdivision rule for the remaining calculation in
+\texttt{anc/verify\_rounding.py}. On $p\in[a,b]\subset[2^{-32},15/32]$
+use the upper bound
+\[
+ U=\min\{ 2h(b)-h(2b(1-b))-h(a)^2,\space
+ f(2a(1-a))-f(b)^2,\ 0.39f(a)^2\}.
+\]
+Indeed $2h(p)-h(2p(1-p))$ increases by differentiation, and
+\eqref{fix:tail} gives the last term. For \eqref{fix:small} check
+$U\le h(a)f(b)\min(0.22,0.4f(b))$.
+
+On a rectangle with $s\in[l,r]$ choose a common $z>0$ satisfying
+$rz\le a$ and $(1-l)z\le1/2-b$. Set
+\[
+ A_0=\frac{h(b+(1-l)z)-h(b)}{1-l},\qquad
+ B_0=\frac{h(a)-h(a-rz)}r .
+\]
+For $0\le y\le z$, bound $h'(p+(1-s)y)$ from below by
+$h'(b+(1-l)y)$ and $h'(p-sy)$ from above by $h'(a-ry)$.
+Since $B_0\ge A_0$, integration gives
+\[
+ G_s(p,z)\ge(\alpha+(1-\alpha)r)A_0-(1-\alpha)r B_0.
+\]
+Multiply this lower bound by
+$\lambda_r(1-r)h(a)+(1-\lambda_l)l f(b)$ and require a result
+at least $U$. A trial value of $z$ is only a witness. Its optimality
+is irrelevant.
+
+Use a grid of mesh $2^{-80}$ for $p,s,z$. Start at
+$[2^{-i},\min(15/32,2^{1-i})]$ for $2\le i\le32$,
+with $[0,1]$ in the second variable. Bisect unsuccessful intervals.
+For a failed rectangle bisect the first coordinate if
+\[
+ (b-a)\min(1,b+r,1/2-b+1-l)>(r-l)\min(b,1/2-a)
+\]
+and the second otherwise. All splits retain both children.
+There are $855$ accepted intervals and $21\,245$ accepted rectangles.
+
+For completeness, arithmetic enclosures use $R_0=2^{144}$.
+After removing powers of two, for $1\le z'\le2$ put
+$y=(z'-1)/(z'+1)\le1/3$ and sum
+$2\sum_{j=1,3,\ldots,99} y^j/j$.
+The omitted tail is less than $1/R_0$. With multiplication and
+division rounded down at scale $R_0$, the initial errors in $y,y^2$
+are at most $1,2$ units. Each successive odd power has error at most
+$3$ units by the recursion multiplying by $y^2$. Thus $256$ units
+bound the total error, including divisions and the tail.
+Divide by the corresponding bounds for $\ln2$ with outward rounding.
+All final tests are integer comparisons with positive denominators.
+\end{proof}
+
+
+\section*{Formalization and reproducibility}
+The formalization uses Lean~4.24.0 \cite{Lean} and Mathlib
+v4.24.0 \cite{Mathlib}. The source and build instructions are at
+\begin{center}
+\url{https://github.com/Flycube88/marton-downsets}
+\end{center}
+In the \texttt{Marton} namespace, \texttt{downset\_sharp\_entropy}
+proves both bounds in Corollary~\ref{fix:main} for the same subspace.
+The declarations \texttt{two\_ball\_rates} and \texttt{sharpness}
+give Theorem~\ref{two:lower} and \eqref{intro:two}, respectively.
+The Lean kernel checks the certificates for Lemma~\ref{fix:numeric}
+by integer reduction. The two Python scripts in \texttt{anc/}
+reproduce the numerical checks independently of the Lean build.
+
+\section*{Use of AI}
+The author used OpenAI's GPT-6.3 Astra to explore mathematical
+ideas, develop proofs, draft and revise the manuscript, and
+formalize the results in Lean~4. The author takes responsibility
+for the mathematical claims and their presentation.
+
+\begin{thebibliography}{10}
+\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{CT}
+T.~M. Cover and J.~A. Thomas,
+\emph{Elements of Information Theory}, 2nd ed., Wiley, Hoboken, NJ, 2006.
+\href{https://doi.org/10.1002/047174882X}{doi:10.1002/047174882X}.
+
+\bibitem{OP}
+D.~Davis, P.~Ivanisvili, T.~Tao and contributors,
+\emph{Optimization Constants in Mathematics},
+\href{https://github.com/teorth/optimizationproblems/blob/main/constants/18a.md}{Problem~18a,
+Marton's conjecture (polynomial Freiman--Ruzsa) constant},
+GitHub repository \texttt{teorth/optimizationproblems}, accessed December~20, 2026.
+
+\bibitem{Lean}
+L.~de Moura and S.~Ullrich,
+The Lean 4 theorem prover and programming language,
+in \emph{Automated Deduction---CADE 28}, Lecture Notes in Comput.
+Sci. \textbf{12699}, Springer, 2021, 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{GGMT}
+W.~T. Gowers, B.~Green, F.~Manners and T.~Tao,
+On a conjecture of Marton,
+\emph{Ann. of Math.} (2) \textbf{201} (2025), no.~2, 515--549.
+\href{https://doi.org/10.4007/annals.2025.201.2.5}{doi:10.4007/annals.2025.201.2.5}.
+
+\bibitem{GMT}
+B.~Green, F.~Manners and T.~Tao,
+Sumsets and entropy revisited,
+\emph{Random Structures Algorithms} \textbf{66} (2025), no.~1, e21252.
+\href{https://doi.org/10.1002/rsa.21252}{doi:10.1002/rsa.21252}.
+
+\bibitem{GT}
+B.~Green and T.~Tao,
+Freiman's theorem in finite fields via extremal set theory,
+\emph{Combin. Probab. Comput.} \textbf{18} (2009), no.~3, 335--355.
+\href{https://doi.org/10.1017/S0963548309009821}{doi:10.1017/S0963548309009821}.
+
+\bibitem{Hoeffding}
+W.~Hoeffding,
+Probability inequalities for sums of bounded random variables,
+\emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), no.~301, 13--30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+
+\bibitem{Iqbal}
+R.~Iqbal,
+\href{https://github.com/abdulrahimiqbal/verified-world-records/tree/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/pfr_c18}{Marton's conjecture (PFR) constant lower bound $C_{18}\ge2$},
+proof and Lean source, \texttt{abdulrahimiqbal/verified-world-records},
+commit \texttt{00d4e4a}. Posted December~7, 2026 in
+\href{https://github.com/teorth/optimizationproblems/pull/616}{pull request~\#616}
+of \cite{OP}.
+
+\bibitem{Liao}
+J.-J. Liao, Improved exponent for Marton's conjecture in $\mathbb F_2^n$,
+preprint, 2024, \href{https://arxiv.org/abs/2404.09639}{arXiv:2404.09639}.
+
+\bibitem{Mathlib}
+The mathlib Community,
+The Lean mathematical library,
+in \emph{Proc. 9th ACM SIGPLAN International Conference on Certified
+Programs and Proofs}, ACM, 2020, 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{SY}
+Z.~Song and S.~Yue, An improvement to the upper bound for Marton's
+covering conjecture, preprint, 2026,
+\href{https://arxiv.org/abs/2608.30336}{arXiv:2608.30336}.
+\end{thebibliography}
+\end{document}

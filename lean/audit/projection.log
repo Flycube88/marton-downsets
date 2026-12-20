@@ -1,0 +1,12 @@
+def Marton.BinaryComparison : Prop :=
+∀ p ∈ Set.Icc 0 (1 / 2),
+  (ConcaveOn ℝ (Set.Ici 0) fun s => psi s p) ∧ ∀ q ∈ Set.Icc 0 (1 / 2), h p + h q - h (Marton.star p q) ≤ psi (h q) p
+def Marton.RandomProjection : Prop :=
+∀ {n : ℕ} (A : Family n) (p q : Law (F2 n)),
+  p.SupportedOn A → p.ent + q.ent - p.sumEnt q ≤ maskAvg q.bitH fun I => lg ↑(Finset.card (traceOn A I))
+Marton.binary_comparison : BinaryComparison
+Marton.random_projection : RandomProjection
+'Marton.binary_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.random_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.Law.entropy_need' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean audit/Projection.lean  5.38s user 2.68s system 83% cpu 9.639 total

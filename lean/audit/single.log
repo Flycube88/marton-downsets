@@ -1,0 +1,26 @@
+Marton.junction_check :
+  4999 / 10000 < Marton.h (11 / 100) ∧ Marton.h (11 / 100) < 1 / 2 ∧ 76 / 100 < Marton.h (22 / 100)
+Marton.volume_bounds {n : ℕ} (hn : 1 ≤ n) (r : ℕ) :
+  2 ^ (↑n * Marton.cappedEntropy (↑r / ↑n)) / (↑n + 1) ≤ ↑(Marton.volume n r) ∧
+    ↑(Marton.volume n r) ≤ 2 ^ (↑n * Marton.cappedEntropy (↑r / ↑n))
+Marton.single_gain {p : ℝ} (hp : p ∈ Set.Icc 0 (1 / 4)) :
+  519 / 1000 * min (Marton.h p) (1 - Marton.h p) ≤ Marton.h (2 * p) - Marton.h p
+Marton.choose_power_lower {n r : ℕ} (hr : r ≤ n) : n ^ r ≤ n.choose r * r ^ r
+Marton.single_ball_uniform :
+  ∃ M,
+    1 < M ∧
+      ∀ (n r : ℕ),
+        M ≤ Marton.doubling (Marton.ball n r) →
+          Marton.lg ↑(Marton.coverNumber (Marton.ball n r)) / Marton.lg (Marton.doubling (Marton.ball n r)) ≤
+            1929 / 1000
+Marton.single_ball_limsup (dims radii : ℕ → ℕ)
+  (hk : Filter.Tendsto (fun j => Marton.doubling (Marton.ball (dims j) (radii j))) Filter.atTop Filter.atTop) :
+  Filter.limsup
+      (fun j =>
+        Marton.lg ↑(Marton.coverNumber (Marton.ball (dims j) (radii j))) /
+          Marton.lg (Marton.doubling (Marton.ball (dims j) (radii j))))
+      Filter.atTop <
+    193 / 100
+'Marton.junction_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.single_ball_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.single_ball_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]

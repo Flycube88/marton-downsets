@@ -1,0 +1,31 @@
+def Marton.DownsetProjection : Prop :=
+∀ {n : ℕ} (A : Marton.Family n) (ha : Finset.Nonempty A),
+  Marton.IsDownset A →
+    have p := Marton.Law.uniform A ha;
+    have k := Nat.log 2 (Finset.card A);
+    have t := Marton.lg ↑(Finset.card A);
+    have L := Marton.lg (Marton.doubling A);
+    have θ := t - ↑k;
+    have ρ := Marton.maskAvg p.bitH fun I => max (↑(Finset.card I) - ↑k) 0;
+    (∃ J,
+        Finset.card J = k ∧
+          t - p.dist - ρ ≤ Marton.lg ↑(Finset.card (Marton.sectionOn A J)) ∧
+            Marton.lg ↑(Marton.projCount A (Marton.E J)) ≤ L + p.dist + ρ) ∧
+      ρ ≤ (θ + √(θ ^ 2 + 2 * p.dist)) / 2 ∧ Marton.denseCost A ≤ p.dist ∧ Marton.tensorRate A ≤ L + p.dist
+Marton.downset_projection : Marton.DownsetProjection
+Marton.smd_projection {n : ℕ} {A : Marton.Family n} (ha : Finset.Nonempty A) (hd : Marton.IsShiftMinimalDownset A) :
+  have p := Marton.Law.uniform A ha;
+  have k := Nat.log 2 (Finset.card A);
+  have ρ := Marton.maskAvg p.bitH fun I => max (↑(Finset.card I) - ↑k) 0;
+  Marton.lg ↑(Finset.card A) - p.dist - ρ ≤ Marton.lg ↑(Finset.card (Marton.sectionOn A (Marton.initial n k))) ∧
+    Marton.lg ↑(Marton.projCount A (Marton.E (Marton.initial n k))) ≤ Marton.lg (Marton.doubling A) + p.dist + ρ
+Marton.IsShiftMinimalDownset.initial_optimal {n k : ℕ} {A : Marton.Family n} {H : AddSubgroup (Marton.F2 n)}
+  (hd : Marton.IsShiftMinimalDownset A) (hh : Nat.card ↥H = 2 ^ k) :
+  Marton.projCount A (Marton.E (Marton.initial n k)) ≤ Marton.projCount A H
+Marton.IsShiftMinimalDownset.cover_eq {n : ℕ} {A : Marton.Family n} (hd : Marton.IsShiftMinimalDownset A)
+  (ha : Finset.Nonempty A) :
+  Marton.coverNumber A = Finset.card (Marton.sectionOn A (Marton.initial n (Nat.log 2 (Finset.card A)))ᶜ)
+'Marton.downset_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.smd_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.IsShiftMinimalDownset.initial_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.IsShiftMinimalDownset.cover_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using these results or proofs."
+type: software
+title: "The sharp coset covering exponent for binary downsets"
+authors:
+  - family-names: Liu
+    given-names: Yixuan
+    affiliation: Nanjing University of Information Science and Technology
+repository-code: "https://github.com/Flycube88/marton-downsets"
+preferred-citation:
+  type: unpublished
+  title: "The sharp coset covering exponent for binary downsets"
+  authors:
+    - family-names: Liu
+      given-names: Yixuan
+  year: 2026
+  url: "https://github.com/Flycube88/marton-downsets/blob/main/marton-downsets.pdf"

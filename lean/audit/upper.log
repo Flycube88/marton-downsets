@@ -1,0 +1,41 @@
+def Marton.FixedProjection : Prop :=
+∀ {n : ℕ} (A : Family n),
+  Finset.Nonempty A →
+    ∀ (p : Law (F2 n)),
+      p.SupportedOn A → ∃ J, Finset.card J = ⌊p.ent⌋₊ ∧ p.ent - p.dist - 1 ≤ lg ↑(Finset.card (traceOn A J))
+def Marton.FixedDimension : Prop :=
+∀ {n : ℕ} (A : Family n),
+  Finset.Nonempty A →
+    IsDownset A →
+      ∃ J,
+        Finset.card J = Nat.log 2 (Finset.card A) ∧
+          Finset.card A ^ 2 ≤ 2 * Finset.card (sumset A) * Finset.card (sectionOn A J) ∧
+            projCount A (E J) * Finset.card A ^ 2 ≤ 2 * Finset.card (sumset A) ^ 2 ∧
+              Finset.card A ≤ Finset.card (sectionOn A J) * 2 ^ (Finset.card J + 1) ∧
+                projCount A (E J) * Finset.card A ≤ 2 * Finset.card (sumset A) * 2 ^ Finset.card J
+def Marton.SharpEntropy : Prop :=
+∀ {n : ℕ} (A : Family n) (ha : Finset.Nonempty A),
+  IsDownset A →
+    have d := (Law.uniform A ha).dist;
+    ∃ J,
+      Finset.card J = Nat.log 2 (Finset.card A) ∧
+        2 ^ (-1 - d) * ↑(Finset.card A) ≤ ↑(Finset.card (sectionOn A J)) ∧
+          ↑(projCount A (E J)) ≤ 2 * doubling A * 2 ^ d ∧ 2 * doubling A * 2 ^ d ≤ 2 * doubling A ^ 2
+Marton.fixed_projection : FixedProjection
+Marton.downset_fixed_dimension : FixedDimension
+Marton.downset_sharp_entropy : SharpEntropy
+Marton.downset_sharp_upper (n : ℕ) (A : Finset (F2 n)) (hA : A.Nonempty) (hdown : IsDownset A) :
+  ∃ H, Nat.card ↥H ≤ A.card ∧ projCount A H * A.card ^ 2 ≤ 2 * Finset.card (sumset A) ^ 2
+Marton.downset_sharp_real (n : ℕ) (A : Finset (F2 n)) (hA : A.Nonempty) (hdown : IsDownset A) :
+  ↑(coverNumber A) ≤ 2 * doubling A ^ 2
+'Marton.Cert.covered_small' does not depend on any axioms
+'Marton.Cert.covered_boost' does not depend on any axioms
+'Marton.Cert.Covered.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.scalar_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.boost_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.fixed_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.downset_fixed_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.downset_sharp_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.downset_sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.downset_cover_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.downset_sharp_real' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+✔ [2250/2257] Built Marton.SingleConcavity (5.0s)
+✔ [2251/2257] Built Marton.SmallRadius (5.1s)
+✔ [2252/2257] Built Marton.Junction (1.9s)
+✔ [2253/2257] Built Marton.SingleGain (2.4s)
+✔ [2254/2257] Built Marton.MiddleRadius (1.0s)
+✔ [2255/2257] Built Marton.SingleBall (1.6s)
+✔ [2256/2257] Built Marton (1.4s)
+Build completed successfully (2257 jobs).
+lake build  11.61s user 6.82s system 115% cpu 16.020 total

@@ -1,0 +1,4 @@
+✔ [2098/2100] Built Marton.Rates (3.3s)
+✔ [2099/2100] Built Marton (2.0s)
+Build completed successfully (2100 jobs).
+lake build  5.09s user 4.37s system 107% cpu 8.830 total

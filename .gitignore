@@ -1,0 +1,14 @@
+.DS_Store
+.lake/
+__pycache__/
+*.pyc
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.out
+*.toc
+/main.pdf
+/main.log
+/*.zip
+/lean形式化结果/

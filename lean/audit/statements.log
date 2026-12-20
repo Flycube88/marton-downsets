@@ -1,0 +1,23 @@
+def Marton.FixedProjection : Prop :=
+∀ {n : ℕ} (A : Family n),
+  Finset.Nonempty A →
+    ∀ (p : Law (F2 n)),
+      p.SupportedOn A → ∃ J, Finset.card J = ⌊p.ent⌋₊ ∧ p.ent - p.dist - 1 ≤ lg ↑(Finset.card (traceOn A J))
+def Marton.SharpUpper : Prop :=
+∀ (n : ℕ) (A : Family n),
+  Finset.Nonempty A →
+    IsDownset A → ∃ H, Nat.card ↥H ≤ Finset.card A ∧ projCount A H * Finset.card A ^ 2 ≤ 2 * Finset.card (sumset A) ^ 2
+def Marton.FixedDimension : Prop :=
+∀ {n : ℕ} (A : Family n),
+  Finset.Nonempty A →
+    IsDownset A →
+      ∃ J,
+        Finset.card J = Nat.log 2 (Finset.card A) ∧
+          Finset.card A ^ 2 ≤ 2 * Finset.card (sumset A) * Finset.card (sectionOn A J) ∧
+            projCount A (E J) * Finset.card A ^ 2 ≤ 2 * Finset.card (sumset A) ^ 2 ∧
+              Finset.card A ≤ Finset.card (sectionOn A J) * 2 ^ (Finset.card J + 1) ∧
+                projCount A (E J) * Finset.card A ≤ 2 * Finset.card (sumset A) * 2 ^ Finset.card J
+'Marton.SharpUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.FixedProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.Sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+lake env lean audit/Statements.lean  3.25s user 2.16s system 93% cpu 5.811 total

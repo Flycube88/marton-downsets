@@ -1,0 +1,30 @@
+def Marton.TwoBallCounts : Prop :=
+∀ (n m s r : ℕ),
+  m ≤ r →
+    r ≤ s →
+      have A := twoBalls n m s r;
+      IsShiftMinimalDownset A ∧
+        Finset.card A + volume n r = volume n s + volume (n + m) r ∧
+          Finset.card (sumset A) = volume n (2 * s) + ∑ j ∈ Finset.Icc 1 m, m.choose j * volume n (s + r - j)
+def Marton.Example33 : Prop :=
+have A := twoBalls 65536 16 32233 33;
+IsShiftMinimalDownset A ∧
+  Finset.Nonempty A ∧
+    coverNumber A = 2 ^ 33 ∧ 2 ^ 5 * Finset.card (sumset A) ^ 9 < coverNumber A ^ 5 * Finset.card A ^ 9
+Marton.two_ball_counts : TwoBallCounts
+Marton.cover_ball_budget {n r k : ℕ} {A : Family n} (ha : ball n r ⊆ A) (hk : k ≤ n) (hr : n - k ≤ r)
+  (hl : 2 ^ k ≤ Finset.card A) (hu : Finset.card A < 2 ^ (k + 1)) : coverNumber A = 2 ^ (n - k)
+Marton.exact_card : Finset.card (twoBalls 65536 16 32233 33) = Bin.sizeA
+Marton.exact_sum_card : Finset.card (sumset (twoBalls 65536 16 32233 33)) = Bin.sizeF
+Marton.exact_cover : coverNumber (twoBalls 65536 16 32233 33) = 2 ^ 33
+Marton.exact_comparison :
+  2 ^ 5 * Finset.card (sumset (twoBalls 65536 16 32233 33)) ^ 9 <
+    coverNumber (twoBalls 65536 16 32233 33) ^ 5 * Finset.card (twoBalls 65536 16 32233 33) ^ 9
+'Marton.two_ball_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.coordinate_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.cover_ball_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.Bin.check_example' does not depend on any axioms
+'Marton.Bin.vol_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.exact_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.exact_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marton.example33' depends on axioms: [propext, Classical.choice, Quot.sound]
